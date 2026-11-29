@@ -9,7 +9,7 @@ class CategoryController extends Controller
 {
     public function index()
     {
-        $kategori = Category::paginate(10);
+        $kategori = Category::paginate(5);
 
         return view('pages.category.show', compact('kategori'));
     }
