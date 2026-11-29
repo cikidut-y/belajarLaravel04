@@ -26,8 +26,8 @@
                     <th scope="row">
                         {{ ($kategori->perPage() * ($kategori->currentPage() - 1)) + $loop->iteration }}
                     </th>
-                    <td>{{ $item->name_category ?? $item->nama_kategori ?? '-' }}</td>
-                    <td>{{ $item->desc_category ?? $item->deskripsi ?? '-' }}</td>
+                    <td>{{ $item->category_name }}</td>
+                    <td>{{ $item->description }}</td>
                     <td>
                         <div class="d-flex gap-1">
                             <button type="button" class="btn btn-warning btn-sm">Edit</button>
