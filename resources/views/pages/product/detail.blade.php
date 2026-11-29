@@ -30,7 +30,6 @@
                 </div>
             </div>
             <div class="col-sm-12 mt-3">
-                <a href="/product/{{ $product->id_product }}/edit" class="btn btn-warning">Edit Data</a>
                 <a href="/product" class="btn btn-secondary">Kembali</a>
             </div>
         </div>
