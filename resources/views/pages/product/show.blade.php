@@ -54,13 +54,11 @@
                     <td>{{$item->desc_product}}</td>
 
                     <td>
-                        <form action="/product/{{ $item->id_product }}" method="POST" style="display:inline;">
+                        <form action="/product/{{ $product->id }}" method="POST">
                             @csrf
                             @method('DELETE')
 
-                            <button type="submit" class="btn btn-danger">
-                                Delete
-                            </button>
+                            <button type="submit">Delete</button>
                         </form>
 
                         <button type="button" class="btn btn-warning">Edit</button>

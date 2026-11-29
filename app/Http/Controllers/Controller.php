@@ -2,7 +2,14 @@
 
 namespace App\Http\Controllers;
 
-abstract class Controller
+use App\Models\CategoryProduct;
+
+class CategoryController extends Controller
 {
-    //
+    public function index()
+    {
+        $categories = CategoryProduct::all();
+
+        return view('category.index', compact('categories'));
+    }
 }
