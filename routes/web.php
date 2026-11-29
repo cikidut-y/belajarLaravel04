@@ -3,11 +3,9 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\SapaController;
 use App\Http\Controllers\ProductController;
+use App\Http\Controllers\CategoryController;
 
 Route::get('/sapa', [SapaController::class, 'index']);
-
-// Route::get('/product', [ProductController::class, 'getProduct']);
-// Route::get('/product/addProduct', [ProductController::class, 'addProduct']);
 
 Route::get('/', function () {
     return view('pages.beranda');
@@ -15,37 +13,41 @@ Route::get('/', function () {
 
 Route::get('/about', function () {
     return view('pages.about', [
-        'nama'=> 'Sendy Prayogo',
-        'kelas'=> 'TSM-00',
+        'nama' => 'Sendy Prayogo',
+        'kelas' => 'TSM-00',
         'nim' => '0123456789',
     ]);
 });
 
 Route::view('/contact', 'pages.contact');
 
-// satu controller bisa memiliki beberapa method (perintah)
-Route::get('/product', [ProductController::class, 'index']); //untuk menampilkan data 
+// PRODUCT
+Route::get('/product', [ProductController::class, 'index']);
 Route::get('/product/addProduct', [ProductController::class, 'addProduct']);
 
-// Menyimpan produk baru
 Route::post('/product/store', [ProductController::class, 'store']);
-// Menampilkan detail produk
-Route::get('/product/{id}', [ProductController::class, 'show']);
-// Menampilkan form edit produk
+
 Route::get('/product/{id}/edit', [ProductController::class, 'edit']);
-// Memperbarui data produk
 Route::put('/product/{id}', [ProductController::class, 'update']);
-// Menghapus produk
 Route::delete('/product/{id}', [ProductController::class, 'destroy']);
-// Resource Controller untuk kategori
+
+Route::get('/product/{id}', [ProductController::class, 'show']);
+
+// CATEGORY
 Route::resource('/category', CategoryController::class);
 
+// LATIHAN
 Route::get('/latihan', function () {
-    $matakuliah = ['Pemrograman Web', 'Basis Data', 'UI/UX'];
-    return view('pages.latihan', ['matakuliah' => $matakuliah]);
-});
+    $matakuliah = [
+        'Pemrograman Web',
+        'Basis Data',
+        'UI/UX'
+    ];
 
-Route::post('/product', [ProductController::class, 'store']);
+    return view('pages.latihan', [
+        'matakuliah' => $matakuliah
+    ]);
+});
 
 // Route::get('/product', function (){
 //     $product = [

@@ -2,18 +2,13 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Category;
 use Illuminate\Http\Request;
 
 class CategoryController extends Controller
 {
     public function index()
     {
-        $kategori = Category::paginate(5);
-
-        return view('pages.category.index', [
-            'kategori' => $kategori,
-        ]);
+        return view('pages.category.index');
     }
 
     public function create()
