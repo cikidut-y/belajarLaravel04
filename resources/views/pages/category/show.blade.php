@@ -35,9 +35,9 @@
                             {{ ($kategori->perPage() * ($kategori->currentPage() - 1)) + $loop->iteration }}
                         </th>
 
-                        <td>{{ $item->nama_kategori }}</td>
+                        <td>{{ $item->category_name }}</td>
 
-                        <td>{{ $item->deskripsi }}</td>
+                        <td>{{ $item->description }}</td>
 
                         <td>
                             <button type="button" class="btn btn-warning">
