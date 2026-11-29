@@ -62,4 +62,44 @@ class ProductController extends Controller
         //kita akan memberikan pesan ketika data berhasil di inputkan
         return redirect('/product')->with('message','Data Berhasil Ditambahkan');
     }
+
+
+    public function show($id)
+    {
+        $product = Product::where('id_product', $id)->firstOrFail();
+
+        return view('pages.product.detail', compact('product'));
+    }
+
+    public function edit($id)
+    {
+        $product = Product::findOrFail($id);
+
+        return view('product.edit', compact('product'));
+    }
+
+    public function update($id, Request $request)
+    {
+        $request->validate([
+            'name_product' => 'required|min:4|max:20',
+            'stock_product' => 'required|integer|min:0',
+            'price_product' => 'required|integer|min:0',
+            'desc_product' => 'required',
+        ]);
+
+        $product = Product::findOrFail($id);
+
+        $product->update([
+            'name_product' => $request->name_product,
+            'stock_product' => $request->stock_product,
+            'price_product' => $request->price_product,
+            'desc_product' => $request->desc_product,
+        ]);
+
+        return redirect('/product')->with(
+            'success',
+            'Data Berhasil Diupdate'
+        );
+    }
+
 }

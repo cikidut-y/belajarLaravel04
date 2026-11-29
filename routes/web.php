@@ -27,6 +27,18 @@ Route::view('/contact', 'pages.contact');
 Route::get('/product', [ProductController::class, 'index']); //untuk menampilkan data 
 Route::get('/product/addProduct', [ProductController::class, 'addProduct']);
 
+// Menyimpan produk baru
+Route::post('/product/store', [ProductController::class, 'store']);
+// Menampilkan detail produk
+Route::get('/product/{id}', [ProductController::class, 'show']);
+// Menampilkan form edit produk
+Route::get('/product/{id}/edit', [ProductController::class, 'edit']);
+// Memperbarui data produk
+Route::put('/product/{id}', [ProductController::class, 'update']);
+// Menghapus produk
+Route::delete('/product/{id}', [ProductController::class, 'destroy']);
+// Resource Controller untuk kategori
+Route::resource('/category', CategoryController::class);
 
 Route::get('/latihan', function () {
     $matakuliah = ['Pemrograman Web', 'Basis Data', 'UI/UX'];

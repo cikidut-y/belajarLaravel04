@@ -42,6 +42,7 @@
                     <td>
                         <button type="button" class="btn btn-danger">Delete</button>
                         <button type="button" class="btn btn-warning">Edit</button>
+                        <a href="/product/{{ $item->id_product }}" class="btn btn-info">Detail</a>
                     </td>
                 </tr>
                 @endforeach
