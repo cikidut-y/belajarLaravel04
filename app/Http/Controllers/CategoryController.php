@@ -8,7 +8,7 @@ class CategoryController extends Controller
 {
     public function index()
     {
-        return view('pages.category.index');
+        return view('pages.category.show');
     }
 
     public function create()
