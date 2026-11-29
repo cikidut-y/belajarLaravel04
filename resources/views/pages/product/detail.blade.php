@@ -1,36 +1,33 @@
 @extends('layouts.master')
 
 @section('content')
+<h1>Detail Produk</h1>
+<hr>
 <div class="card">
-    <div class="card-header">Detail Data Produk</div>
+    <div class="card-header">
+        Detail Produk
+    </div>
     <div class="card-body">
-        <div class="row">
-            <div class="col-sm-6">
-                <div class="mb-3">
-                    <label class="form-label">Nama Produk</label>
-                    <input type="text" class="form-control" value="{{ $product->name_product }}" readonly>
+        <div class="card mb-3" style="max-width: 540px;">
+            <div class="row g-0">
+                <div class="col-md-4">
+                    <img src="https://placehold.co/400" class="img-fluid rounded-start" alt="...">
                 </div>
-            </div>
-            <div class="col-sm-3">
-                <div class="mb-3">
-                    <label class="form-label">Stock Produk</label>
-                    <input type="text" class="form-control" value="{{ $product->stock_product }}" readonly>
+                <div class="col-md-8">
+                    <div class="card-body">
+                        <h5 class="card-title">{{$detail_produk->name_product}}</h5>
+                        <p></p>
+                        <ul class="list-group list-group-flush">
+                            <li class="list-group-item">Harga: Rp. {{number_format($detail_produk->price_product, 0, ',', '.')}}</li>
+                            <li class="list-group-item">Stok: {{$detail_produk->stock_product}} pcs</li>
+                            <li class="list-group-item">Tipe Saus: {{$detail_produk->desc_product}}</li>
+                        </ul>
+                        <div class="card-body">
+                            <a href="/product" class="btn btn-primary">Kembali ke product</a>
+                        </div>
+                    </div>
                 </div>
-            </div>
-            <div class="col-sm-3">
-                <div class="mb-3">
-                    <label class="form-label">Harga Produk</label>
-                    <input type="text" class="form-control" value="Rp. {{ number_format($product->price_product, 0, ',', '.') }}" readonly>
-                </div>
-            </div>
-            <div class="col-12">
-                <div class="form-floating">
-                    <textarea class="form-control" rows="10" readonly>{{ $product->desc_product }}</textarea>
-                    <label>Deskripsi Produk</label>
-                </div>
-            </div>
-            <div class="col-sm-12 mt-3">
-                <a href="/product" class="btn btn-secondary">Kembali</a>
+                <p class="card-text p-2"><small class="text-muted">{{$detail_produk->updated_at}}</small></p>
             </div>
         </div>
     </div>
